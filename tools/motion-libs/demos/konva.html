@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Konva seek demo</title>
+<style>html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#f6f1e6}</style></head>
+<body><div id="stage"></div>
+<script src="../node_modules/konva/konva.min.js"></script>
+<script>
+// Konva: a canvas scene graph. seek(t) sets every node from t, then layer.draw() (synchronous).
+const stage = new Konva.Stage({ container: 'stage', width: 1080, height: 1080 });
+const layer = new Konva.Layer(); stage.add(layer);
+const values = [38, 52, 61, 71, 66, 84];
+const bars = values.map((v, i) => { const r = new Konva.Rect({ x: 140 + i * 140, y: 900, width: 96, height: 0, fill: i === 5 ? '#9a3b22' : '#1f5c55', cornerRadius: 10 }); layer.add(r); return r; });
+const labels = values.map((v, i) => { const tx = new Konva.Text({ x: 140 + i * 140, y: 860, width: 96, align: 'center', text: '0', fontSize: 34, fontFamily: 'Georgia', fill: '#1f2a24' }); layer.add(tx); return tx; });
+layer.add(new Konva.Line({ points: [110, 900, 990, 900], stroke: '#1f2a24', strokeWidth: 3 }));
+layer.add(new Konva.Text({ x: 110, y: 120, text: 'Bookings per week', fontSize: 64, fontFamily: 'Georgia', fill: '#1f2a24' }));
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+window.__D = 3;
+window.seek = async (t) => {
+  values.forEach((v, i) => { const p = ease((t - i * 0.18) / 1.2); const h = v * 7 * p;
+    bars[i].height(-h); labels[i].y(900 - h - 46); labels[i].text(String(Math.round(v * p))); });
+  layer.draw();
+};
+seek(0);
+</script>
+</body></html>

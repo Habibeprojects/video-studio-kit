@@ -1,0 +1,17 @@
+{
+  "name": "studio-motion-libs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser animation libraries for the studio's seek(t) film pages. Pages load them by relative path from node_modules; nothing here is bundled.",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "animejs": "4.5.0",
+    "motion": "14.14.0",
+    "three": "0.187.0",
+    "lottie-web": "5.13.0",
+    "konva": "10.11.0",
+    "two.js": "0.8.24",
+    "proton-engine": "7.1.5",
+    "gifenc": "1.0.3"
+  }
+}

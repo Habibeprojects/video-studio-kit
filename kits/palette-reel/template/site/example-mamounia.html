@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-b1="#E7E2E9" data-b2="#985E4C" data-acc="#40B7C5">
+<head>
+<meta charset="utf-8">
+<title>La Mamounia — concept redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<!-- Concept redesign for a design study, not affiliated with La Mamounia. 1440x900 desktop hero.
+     Palette sampled from the hotel's own riad pool photo: Ivory #E7E2E9 (arches, ground), Terracotta #985E4C
+     (shaded wall, type), Turquoise #40B7C5 (pool, accent). Ink #2A1813 is a darkened terracotta for small text on turquoise.
+     Facts: 135 rooms, 71 suites, 3 riads, 8 ha (20 acres) of gardens, opposite the Koutoubia (Wikipedia, Dec 2026). -->
+<style>
+  :root { --ivory: #E7E2E9; --terra: #985E4C; --acc: #40B7C5; --ink: #2A1813; --line: rgba(152,94,76,.22); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; height: 900px; overflow: hidden; background: var(--ivory); color: var(--terra);
+    font-family: Jost, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { position: absolute; left: 0; right: 0; top: 0; height: 88px; display: grid; grid-template-columns: 1fr auto 1fr;
+    align-items: center; padding: 0 56px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+  header nav { display: flex; gap: 34px; }
+  .mark { text-align: center; font-family: "Bodoni Moda", serif; text-transform: none; letter-spacing: .02em; line-height: 1; }
+  .mark b { display: block; font-weight: 400; font-size: 30px; }
+  .mark small { display: block; font-family: Jost; font-size: 10px; letter-spacing: .42em; margin-top: 6px; text-transform: uppercase; }
+  .right { display: flex; justify-content: flex-end; align-items: center; gap: 30px; }
+  .btn { background: var(--acc); color: var(--ink); padding: 14px 26px; font-weight: 500; letter-spacing: .16em; }
+
+  .copy { position: absolute; left: 56px; top: 168px; width: 640px; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+  .eyebrow i { width: 44px; height: 1px; background: currentColor; display: block; }
+  h1 { margin-top: 30px; font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 70px; line-height: 1; letter-spacing: -.02em; }
+  h1 em { font-style: italic; }
+  .lede { margin-top: 26px; width: 520px; font-size: 18px; line-height: 1.6; color: var(--terra); }
+
+  .stats { position: absolute; left: 56px; top: 650px; display: flex; gap: 0; border-top: 1px solid var(--line); width: 640px; }
+  .stats div { flex: 1; padding: 22px 0 0; }
+  .stats b { display: block; font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 46px; line-height: 1; }
+  .stats span { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
+  .stats div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+
+  .book { position: absolute; left: 56px; bottom: 44px; width: 640px; height: 72px; display: grid; grid-template-columns: 1fr 1fr 1fr auto;
+    border: 1px solid var(--line); align-items: stretch; }
+  .field { padding: 14px 20px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-right: 1px solid var(--line); }
+  .field small { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+  .field b { font-weight: 500; font-size: 16px; }
+  .go { background: var(--acc); color: var(--ink); display: flex; align-items: center; padding: 0 24px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
+
+  /* the hero photo sits in a horseshoe-arch window */
+  .photo { position: absolute; left: 772px; top: 112px; width: 612px; height: 744px; overflow: hidden;
+    border-radius: 306px 306px 0 0 / 300px 300px 0 0; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+  .spa { position: absolute; left: 700px; top: 612px; width: 196px; height: 244px; background: var(--ivory); padding: 10px; }
+  .spa img { width: 100%; height: 160px; object-fit: cover; display: block; border-radius: 88px 88px 0 0 / 80px 80px 0 0; }
+  .spa b { display: block; margin-top: 12px; font-family: "Bodoni Moda", serif; font-weight: 400; font-size: 20px; }
+  .spa span { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<header>
+  <nav data-b="0"><a>Rooms &amp; Suites</a><a>Gardens</a><a>Spa</a><a>Dining</a></nav>
+  <div class="mark" data-b="0"><b>La Mamounia</b><small>Marrakech</small></div>
+  <div class="right" data-b="1"><span>EN · FR</span><span class="btn">Reserve</span></div>
+</header>
+
+<div class="copy">
+  <div class="eyebrow" data-b="2"><i></i>Opposite the Koutoubia</div>
+  <h1 data-b="2">Twenty acres of gardens in the <em>heart</em> of Marrakech.</h1>
+  <p class="lede" data-b="3">Built on the garden an 18th-century sultan gave his son, Prince Moulay Mamoun. Three private riads, and a spa with its own indoor pool.</p>
+</div>
+
+<div class="stats" data-b="4">
+  <div><b>135</b><span>Rooms</span></div>
+  <div><b>71</b><span>Suites</span></div>
+  <div><b>3</b><span>Riads</span></div>
+</div>
+
+<div class="book" data-b="5">
+  <div class="field"><small>Arrival</small><b>Fri 16 Jan</b></div>
+  <div class="field"><small>Departure</small><b>Mon 19 Jan</b></div>
+  <div class="field"><small>Guests</small><b>2 adults</b></div>
+  <div class="go">Check rates</div>
+</div>
+
+<div class="photo"><img src="img/mam-hero.jpg" alt="A riad pool with white arches and zellige columns at La Mamounia"></div>
+<div class="spa" data-b="6"><img src="img/mam-spa.jpg" alt="The spa's indoor pool"><b>The Spa</b><span>Hammam · indoor pool</span></div>
+<script src="stage.js"></script>
+</body>
+</html>

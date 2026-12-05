@@ -1,0 +1,24 @@
+{
+ "title": "The most dangerous request is the small one",
+ "note": "Original script (3 Dec 2026). Format borrowed from Darkside Psychology reel 1106494248880148 (two-figure cartoon, deep narrator, one-word captions); no wording, character or scene reused. Source: Freedman & Fraser 1966 (see ../BRIEF.md).",
+ "voice": {"provider": "elevenlabs", "voice_id": "TBD", "model": "eleven_v4"},
+ "characters": [
+  {"name": "Vex", "short": "a tall slim amber-orange cartoon figure with a smooth oval head, narrow white eyes, a thin sly smile, long thin fingers and a dark collarless coat"},
+  {"name": "Pell", "short": "a shorter pale blue cartoon figure with a round head, big round worried eyes and a soft grey knitted scarf"}
+ ],
+ "style": "flat 2D cartoon animation, bold clean outlines, deep navy and ink-black rooms lit by one warm lamp, muted colours except the amber figure, moody cinematic shadows, minimal, no text or letters anywhere",
+ "lines": [
+  {"id": "l1", "key": "small", "text": "The most dangerous request is the small one.",
+   "shot": "Vex leans in a dim doorway and holds out a tiny paper cup to Pell with a friendly smile; 1.5-3 s Pell shrugs and takes it. Static medium shot."},
+  {"id": "l2", "key": "tiny", "text": "In 1966, researchers asked homeowners to put a tiny safety sign in their window.",
+   "shot": "Pell stands at a window of a small house at dusk and presses a small blank square card against the glass, nodding. Slow push-in from outside."},
+  {"id": "l3", "key": "ugly", "text": "Weeks later, they asked for a big, ugly sign on the lawn.",
+   "shot": "Vex rolls a huge blank wooden board onto a small front lawn and plants it in the grass, dwarfing the house; Pell watches from the porch. Static wide shot."},
+  {"id": "l4", "key": "yes", "text": "Three in four said yes. Without the first yes, fewer than one in five did.",
+   "shot": "Pell nods slowly while Vex shakes his hand warmly; behind them a row of identical small houses each has a huge blank board on the lawn. Slow pull-back."},
+  {"id": "l5", "key": "yourself", "text": "One small yes changes how you see yourself.",
+   "shot": "Pell looks at his reflection in a dark mirror; the reflection is standing a little straighter and nodding before he does. Slow push-in."},
+  {"id": "l6", "key": "next", "text": "So when someone asks for a little, ask what comes next.",
+   "shot": "Vex holds out the tiny paper cup again; Pell stops, looks past it at a tall stack of boxes hidden behind Vex, and steps back. Static medium shot."}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "title": "The work nobody sees\nis the work that matters...",
+ "note": "Example = mindset-page reel B (3 Dec 2026). Replace every line. title: 2 short lines ending in '...', stays all reel. lines[]: id (split a long line into a/b ids), visual (snake_case name of the picture), text (spoken, plain sentences, no '...'), picture (Flow image subject: one glowing wireframe object that MEANS the line), motion (what moves in 4 s). Optional: still (true = nothing should move: last frame = first frame), from (start the clip from another visual's picture), end (last frame = another visual's picture: a transition), zoom (start punch-in, default 1.40; 1.0 keeps a tall subject whole), focus_y (0 top - 1 bottom, default 0.5), whole (true = play the full clip fast, for transitions), clip (false = use the still with a slow push).",
+ "voice": {"provider": "elevenlabs", "name": "Eve", "voice_id": "G4Wh6MqJNTzYtuAeMqv5", "model": "eleven_v4"},
+ "lines": [
+  {"id": "b1", "visual": "crystal_on_lattice", "text": "Everyone wants the result that people clap for. Nobody wants the hours nobody sees.",
+   "picture": "A small brilliant glowing crystal sits on top of a huge dim wireframe lattice structure that fills the lower half of the frame; the crystal is bright, the vast lattice underneath it is dark and barely lit",
+   "motion": "Slow push in toward the small bright crystal on top; the crystal pulses softly with light while the huge dark wireframe lattice under it stays dim and barely visible"},
+  {"id": "b2", "visual": "ring_tunnel", "text": "But the result is just the last frame of a long, quiet film.",
+   "picture": "A long tunnel made of glowing wireframe rings receding into darkness, seen from inside the tunnel, one small bright point of light far away at the end",
+   "motion": "The camera flies slowly forward through the long tunnel of glowing wireframe rings toward the small point of light at the far end, rings passing by steadily"},
+  {"id": "b3a", "visual": "grid_sunrise", "text": "The early mornings. The ugly first drafts.",
+   "picture": "A small glowing wireframe sun half risen above a flat wireframe grid horizon, very early, quiet and dim, faint lines, a few light particles",
+   "motion": "The small glowing wireframe sun rises very slowly above the flat grid horizon, early and quiet, a faint glow spreading over the grid"},
+  {"id": "b3b", "visual": "wheel", "text": "The days you show up and nothing seems to move.",
+   "picture": "A single glowing wireframe wheel standing upright on a wireframe grid floor, spokes clearly visible, alone in the dark, going nowhere",
+   "motion": "The glowing wireframe wheel spins steadily in place on the grid floor but does not roll forward at all; it stays exactly on the same spot"},
+  {"id": "b4", "visual": "layers_stack", "text": "That's not wasted time. That's the foundation pouring itself.",
+   "picture": "Cross-section view: a flat wireframe grid floor across the upper third of the frame, and beneath it many thin glowing horizontal wireframe layers stacked one under another like a foundation being poured underground",
+   "motion": "Underneath the grid floor, new thin glowing layers slide in one by one and settle under the others, the foundation slowly growing thicker downward. Very slow push in"},
+  {"id": "b5", "visual": "fading_pulse", "text": "Most people quit right there, in the silence, because they think silence means failure.",
+   "picture": "A flat empty wireframe grid floor stretching to the horizon, one faint glowing pulse line running across it and fading out, mostly empty, silent and dark",
+   "motion": "The faint glowing pulse line travels slowly across the empty grid floor and fades out until the grid is completely still and quiet"},
+  {"id": "b6", "visual": "light_roots", "text": "It doesn't. It means you're building something deep enough to last.",
+   "picture": "Cross-section view: a small glowing wireframe structure stands on a grid floor in the upper part of the frame, and below the floor huge roots of light grow deep down into the dark, the roots much bigger than the structure above",
+   "motion": "The roots of light under the grid floor keep growing slowly deeper and wider into the dark, a glow travelling down through them, the small structure above stays still. Very slow push in"},
+  {"id": "b7", "visual": "tower_rises", "text": "Keep going when no one is watching.",
+   "picture": "A tall slender glowing wireframe tower standing alone on a wireframe grid floor, complete and strong, faint light inside it, seen from slightly below",
+   "motion": "Light climbs up the wireframe tower from its base to the very top until the whole tower is fully lit and glowing bright, a soft burst of light at the peak. Slow low-angle orbit around the tower"}
+ ]
+}

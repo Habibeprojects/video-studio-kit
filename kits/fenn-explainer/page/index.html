@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fenn explainer (kit page)</title>
+<!-- Data-driven: script.js (SCRIPT from script.json) + words.js (WORDS, LINES, TOTAL). seek(t) is a pure function of
+     time; every reveal is bound to a spoken word with W(line, word). Card types: number, rows, compare, strip, receipt, cta. -->
+<style>
+  @font-face { font-family: "Jakarta"; src: url(fonts/jakarta.woff2) format("woff2"); font-weight: 200 800; }
+  :root { --bg:#0e1320; --line:#26314a; --ink:#f3f1ec; --dim:#8d97ad; --or:#ff7a2f; --or2:#ffb27a; --ok:#58d68d; }
+  html, body { margin:0; background:#000; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; font-family:"Jakarta", sans-serif; color:var(--ink);
+           background: radial-gradient(1200px 900px at 50% 30%, #172038 0%, var(--bg) 60%); }
+  #grid { position:absolute; inset:0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size:54px 54px; }
+  #tag { position:absolute; top:62px; right:70px; font-size:34px; font-weight:800; letter-spacing:.12em; color:var(--or2); }
+  #tag::before { content:""; display:inline-block; width:14px; height:14px; border-radius:50%; background:var(--or); margin-right:12px; vertical-align:3px; }
+  #title { position:absolute; top:128px; left:60px; right:60px; text-align:center; font-weight:800; line-height:1.04; letter-spacing:-1px; }
+  #title div { font-size:68px; white-space:nowrap; } #title div:first-child { color:var(--or); }
+  #panel { position:absolute; left:60px; right:60px; top:360px; height:780px; border-radius:40px; background:rgba(22,29,46,.92);
+           border:2px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  .card { position:absolute; inset:0; opacity:0; }
+  .pill { position:absolute; top:-46px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:22px; background:#1d2640;
+          border:3px solid var(--or); border-radius:28px; padding:18px 34px; white-space:nowrap; box-shadow:0 0 40px rgba(255,122,47,.25); }
+  .pill .ic { width:58px; height:58px; border-radius:14px; background:var(--or); display:grid; place-items:center; font-size:34px; color:#1a1208; font-weight:800; }
+  .pill .nm { font-size:44px; font-weight:800; } .pill .sb { font-size:34px; color:var(--dim); margin-top:2px; }
+  .pill .ck { width:50px; height:50px; border-radius:50%; background:var(--ok); color:#0b2015; font-size:34px; font-weight:800; display:grid; place-items:center; }
+  .body { position:absolute; left:50px; right:50px; top:110px; bottom:50px; }
+  .big { font-size:120px; font-weight:800; letter-spacing:-3px; text-align:center; font-variant-numeric:tabular-nums; }
+  .lbl { font-size:38px; color:var(--dim); text-align:center; font-weight:600; }
+  .chip { display:inline-block; font-size:36px; font-weight:800; padding:12px 26px; border-radius:999px; background:var(--or); color:#1a1208; }
+  .row { display:flex; justify-content:space-between; align-items:center; background:#1b2338; border:2px solid var(--line); border-radius:22px;
+         padding:22px 30px; font-size:38px; font-weight:600; margin-bottom:18px; }
+  .row .st { font-size:34px; font-weight:800; padding:8px 18px; border-radius:12px; background:rgba(88,214,141,.16); color:var(--ok); white-space:nowrap; }
+  .row.hot { border-color:var(--or); background:#2a2030; } .row.hot .st { background:rgba(255,122,47,.18); color:var(--or2); }
+  .tiles { display:grid; grid-template-columns:repeat(8,1fr); gap:12px; margin-top:26px; }
+  .tile { aspect-ratio:1/1; border-radius:12px; background:linear-gradient(160deg,#2b3757,#1a2236); border:2px solid #2f3b5c; }
+  .opts { display:flex; gap:24px; justify-content:center; margin-top:50px; }
+  .opts div { min-width:220px; padding:30px 20px; border-radius:24px; border:3px solid var(--line); text-align:center; font-size:40px; font-weight:800; color:var(--dim); }
+  .bar { height:46px; border-radius:23px; background:#0f1524; border:2px solid var(--line); overflow:hidden; margin:30px 40px 0; }
+  .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--or),var(--or2)); }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .doc { background:#1b2338; border:2px solid var(--line); border-radius:22px; padding:28px; height:330px; }
+  .doc h5 { margin:0 0 22px; font-size:34px; color:var(--dim); font-weight:700; }
+  .doc p { height:22px; border-radius:11px; background:#2b3757; margin:0 0 18px; }
+  .stamp { position:absolute; left:50%; top:470px; transform:translateX(-50%) rotate(-6deg); font-size:64px; font-weight:800; color:var(--ok);
+           border:6px solid var(--ok); border-radius:22px; padding:16px 40px; white-space:nowrap; background:rgba(14,19,32,.85); opacity:0; }
+  .strip { display:flex; gap:22px; justify-content:center; }
+  .strip img { width:216px; height:384px; border-radius:18px; border:3px solid var(--line); object-fit:cover; }
+  .receipt { margin:10px auto 0; width:640px; background:#f3efe6; color:#1c1c1c; border-radius:18px; padding:36px 44px; font-size:38px; }
+  .receipt div { display:flex; justify-content:space-between; margin:10px 0; } .receipt .tot { font-weight:800; border-top:3px dashed #999; padding-top:18px; margin-top:20px; }
+  .yes { margin:50px auto 0; width:420px; text-align:center; font-size:72px; font-weight:800; color:#1a1208; background:var(--ok); border-radius:30px; padding:26px 0; }
+  .cursor { position:absolute; width:0; height:0; border-left:26px solid transparent; border-right:26px solid transparent; border-bottom:52px solid #fff;
+            transform:rotate(-30deg); filter:drop-shadow(0 4px 8px rgba(0,0,0,.6)); opacity:0; }
+  .save { width:220px; height:280px; margin:40px auto 0; position:relative; }
+  .save i { position:absolute; inset:0; background:var(--or); clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); border-radius:16px; }
+  #caps { position:absolute; left:40px; right:40px; top:1200px; height:110px; text-align:center; font-size:62px; font-weight:800; line-height:1.25; white-space:nowrap; }
+  #caps span { display:inline-block; margin:0 10px; padding:2px 14px; border-radius:14px; }
+  #caps span.on { background:var(--or); color:#1a1208; }
+  #caps span.next { color:rgba(243,241,236,.38); }
+  #fennSlot { position:absolute; right:50px; bottom:110px; width:420px; height:420px; border-radius:50%; border:6px solid var(--or); box-sizing:border-box;
+              background:#0b0f19; box-shadow:0 0 60px rgba(255,122,47,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="grid"></div>
+  <div id="tag"></div>
+  <div id="title"></div>
+  <div id="panel"></div>
+  <div id="caps"></div>
+  <div id="fennSlot"></div>
+</div>
+<script src="script.js"></script>
+<script src="words.js"></script>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p2out = (x) => 1 - (1 - x) * (1 - x);
+const io = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const norm = (w) => String(w).toLowerCase().replace(/[^a-z0-9$]/g, "");
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+const L = Object.fromEntries(LINES.map((l) => [l.id, l]));
+// time of a spoken word in a line (first match); a missing word falls back to the line start
+const W = (line, word) => { if (word == null) return L[line].s; const w = WORDS.find((x) => x.line === line && norm(x.w) === norm(word)); return w ? w.s : L[line].s; };
+const fmt = (n, dec = 0) => Number(n).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+$("#tag").textContent = SCRIPT.tag || "FENN EXPLAINS";
+$("#title").innerHTML = SCRIPT.title.map((t) => `<div>${esc(t)}</div>`).join("");
+
+// ---------- build one card per line ----------
+const CARDS = SCRIPT.lines.map((ln, i) => {
+  const c = ln.card, id = "c" + i;
+  const pill = `<div class="pill"><div class="ic">${esc(c.icon ?? i + 1)}</div><div><div class="nm">${esc(c.name)}</div>${c.sub ? `<div class="sb">${esc(c.sub)}</div>` : ""}</div>${c.check ? '<div class="ck">✓</div>' : ""}</div>`;
+  let body = "";
+  if (c.type === "number") {
+    if (c.badge) body += `<div style="text-align:center;margin-bottom:14px"><span class="chip">${esc(c.badge)}</span></div>`;
+    if (c.label_top) body += `<div class="lbl" style="margin-top:10px">${esc(c.label_top)}</div>`;
+    body += `<div class="big num"></div>`;
+    if (c.label) body += `<div class="lbl">${esc(c.label)}</div>`;
+    if (c.bar) body += `<div class="bar"><i></i></div>`;
+    if (c.options) body += `<div class="opts">${c.options.map((o) => `<div>${esc(o.text)}</div>`).join("")}</div>`;
+    if (c.tiles) body += `<div class="tiles">${'<div class="tile"></div>'.repeat(c.tiles.n || 24)}</div>`;
+  } else if (c.type === "rows") {
+    body += (c.rows || []).map((r) => `<div class="row rw"><span>${esc(r.text)}</span><span class="st">${esc(r.status || "")}</span></div>`).join("");
+    if (c.hot) body += `<div class="row hot hotrow"><span>${esc(c.hot.text)}</span><span class="st">${esc(c.hot.status || "")}</span></div>`;
+    if (c.more) body += `<div class="lbl more" style="margin-top:10px">${esc(c.more.text)}</div>`;
+    if (c.counter) body += `<div style="text-align:center;margin-top:6px"><span class="big cnt" style="font-size:96px">0</span><div class="lbl">${esc(c.counter.label)}</div></div>`;
+  } else if (c.type === "compare") {
+    const doc = (h, ws) => `<div class="doc"><h5>${esc(h)}</h5>${ws.map((w) => `<p style="width:${w}%"></p>`).join("")}</div>`;
+    body += `<div class="cols">${doc(c.left, [92, 78, 86, 60, 80])}${doc(c.right, [84, 90, 70, 88, 66])}</div><div class="stamp">${esc(c.stamp.text)}</div>`;
+  } else if (c.type === "strip") {
+    body += `<div class="strip">${c.images.map((src) => `<img src="${esc(src)}" alt="">`).join("")}</div>`;
+    if (c.chip) body += `<div style="text-align:center;margin-top:60px"><span class="chip schip">${esc(c.chip.text)}</span></div>`;
+  } else if (c.type === "receipt") {
+    body += `<div class="receipt">${c.items.map(([k, v]) => `<div><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("")}<div class="tot"><span>${esc(c.total[0])}</span><span>${esc(c.total[1])}</span></div></div>`;
+    if (c.button) body += `<div class="yes">${esc(c.button.text)}</div><div class="cursor"></div>`;
+  } else if (c.type === "cta") {
+    body += `<div class="save"><i></i></div><div class="lbl" style="margin-top:40px;font-size:52px;color:var(--ink);font-weight:800">${esc(c.label || "Save this")}</div>`;
+  }
+  $("#panel").insertAdjacentHTML("beforeend", `<div class="card" id="${id}">${pill}<div class="body">${body}</div></div>`);
+  return { ln, c, el: $("#" + id) };
+});
+
+function seekCard({ ln, c, el }, t) {
+  const L1 = ln.id, w = (word) => W(L1, word);
+  if (c.type === "number") {
+    // value runs through steps: [{to, word, until?}] starting at `from`
+    let v = c.from || 0;
+    for (const s of c.steps || []) { const a = w(s.word), d = s.until ? Math.max(.4, w(s.until) - a) : .7; v = v + (s.to - v) * io(ramp(t, a, d)); }
+    $(".num", el).textContent = (c.prefix || "") + fmt(v, c.decimals || 0) + (c.suffix || "");
+    const fin = c.steps && c.steps.length ? io(ramp(t, w(c.steps[0].word), .7)) : 1;
+    if (c.bar) $(".bar i", el).style.width = 100 * fin + "%";
+    (c.options || []).forEach((o, k) => { const on = ramp(t, w(o.word), .3) > .5, d = $$(".opts div", el)[k];
+      d.style.borderColor = on ? "var(--or)" : "var(--line)"; d.style.color = on ? "var(--ink)" : "var(--dim)"; });
+    if (c.tiles) {
+      const T = $$(".tile", el), n = T.length;
+      if (c.tiles.fill_word) { const a = w(c.tiles.fill_word), z = c.tiles.until ? w(c.tiles.until) : a + 1.2, f = io(ramp(t, a, Math.max(.4, z - a)));
+        T.forEach((x, k) => { x.style.opacity = clamp(f * n - k); }); }
+      if (c.tiles.fade_word) { const keep = Math.round(n * (c.tiles.keep_ratio ?? .5)), f = io(ramp(t, w(c.tiles.fade_word), .9));
+        T.forEach((x, k) => { const kept = ((k * 13 + 11) % n) < keep; x.style.opacity = kept ? 1 : 1 - .85 * f; x.style.borderColor = kept && f > .5 ? "var(--or)" : "#2f3b5c"; }); }
+    }
+  } else if (c.type === "rows") {
+    const a = w(c.from_word);
+    $$(".rw", el).forEach((r, k) => { const v = p2out(ramp(t, (c.rows[k].word ? w(c.rows[k].word) : a + k * .2), .35)); r.style.opacity = .3 + .7 * v; r.style.transform = `translateX(${(1 - v) * 50}px)`;
+      if (c.rows[k].hot_word) r.classList.toggle("hot", t >= w(c.rows[k].hot_word)); });
+    if (c.hot) { const h = $(".hotrow", el), x = w(c.hot.exit_word); h.style.transform = `translateX(${io(ramp(t, x, .6)) * 900}px)`; h.style.opacity = 1 - ramp(t, x, .3); }
+    if (c.more) $(".more", el).style.opacity = ramp(t, w(c.more.word), .3);
+    if (c.counter) $(".cnt", el).textContent = fmt(c.counter.to * io(ramp(t, w(c.counter.word), .9)));
+  } else if (c.type === "compare") {
+    const s = p2out(ramp(t, w(c.stamp.word), .3)), st = $(".stamp", el); st.style.opacity = s; st.style.transform = `translateX(-50%) rotate(-6deg) scale(${1.4 - .4 * s})`;
+  } else if (c.type === "strip") {
+    $$(".strip img", el).forEach((im, k) => { const v = p2out(ramp(t, w(c.word) + k * .2, .4)); im.style.opacity = v; im.style.transform = `translateY(${(1 - v) * 50}px)`; });
+    if (c.chip) $(".schip", el).style.opacity = ramp(t, w(c.chip.word), .3);
+  } else if (c.type === "receipt") {
+    $(".receipt", el).style.opacity = ramp(t, w(c.show_word), .3);
+    if (c.button) { const yA = w(c.button.travel_word), yB = w(c.button.press_word), cv = io(ramp(t, yA - .4, Math.max(.3, yB - yA + .4))), cur = $(".cursor", el);
+      cur.style.left = (720 - 260 * cv) + "px"; cur.style.top = (720 - 150 * cv) + "px"; cur.style.opacity = ramp(t, yA - .5, .2);
+      const press = ramp(t, yB, .12) * (1 - ramp(t, yB + .2, .2)), b = $(".yes", el); b.style.transform = `scale(${1 - .08 * press})`; b.style.opacity = .5 + .5 * ramp(t, w(c.show_word), .3); }
+  } else if (c.type === "cta") {
+    const a = w(c.word), sp = ramp(t, a, .25); $(".save i", el).style.transform = `scale(${.8 + .2 * sp + .05 * Math.sin(Math.max(0, t - a) * 6) * sp})`;
+  }
+}
+
+function seek(t) {
+  CARDS.forEach((card, i) => {
+    const a = L[card.ln.id].s - .25, z = i + 1 < CARDS.length ? L[CARDS[i + 1].ln.id].s - .25 : TOTAL + 5;
+    card.el.style.opacity = ramp(t, a, .3) * (1 - ramp(t, z, .25)); card.el.style.transform = `translateY(${(1 - ramp(t, a, .35)) * 30}px)`;
+    seekCard(card, t);
+  });
+  // captions: current word boxed, the rest of its group of 3 dim, per line
+  const cur = WORDS.findIndex((w, i) => t >= w.s && (i + 1 >= WORDS.length || t < WORDS[i + 1].s));
+  let html = "";
+  if (cur >= 0) {
+    const ln = WORDS[cur].line, lw = WORDS.filter((w) => w.line === ln), k = lw.indexOf(WORDS[cur]), g = Math.floor(k / 3) * 3;
+    if (t < lw[lw.length - 1].e + .35) html = lw.slice(g, g + 3).map((w, j) => `<span class="${g + j === k ? "on" : g + j > k ? "next" : ""}">${esc(w.w)}</span>`).join("");
+  }
+  $("#caps").innerHTML = html;
+}
+const imgs = [...document.images].map((im) => im.complete ? Promise.resolve() : new Promise((r) => { im.onload = r; im.onerror = r; }));
+window.__MOTION__ = { duration: TOTAL, width: 1080, height: 1920, ready: Promise.all([...imgs, document.fonts.ready]), seek: (t) => seek(t), cues: [], beats: LINES.map((l) => l.s) };
+seek(new URLSearchParams(location.search).has("t") ? +new URLSearchParams(location.search).get("t") : 0);
+</script>
+</body>
+</html>

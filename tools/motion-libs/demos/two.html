@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>two.js seek demo</title>
+<style>html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#f6f1e6}</style></head>
+<body>
+<script src="../node_modules/two.js/build/two.min.js"></script>
+<script>
+// two.js: renderer-agnostic 2D vectors. autostart off; seek(t) moves the shapes, then two.update() draws once.
+const two = new Two({ type: Two.Types.svg, width: 1080, height: 1080, autostart: false }).appendTo(document.body);
+const rings = [];
+for (let i = 0; i < 14; i++) {
+  const c = two.makeCircle(540, 540, 40 + i * 30);
+  c.noFill(); c.stroke = i % 3 === 0 ? '#9a3b22' : '#1f5c55'; c.linewidth = 6; c.opacity = 0.85;
+  rings.push(c);
+}
+const dots = [];
+for (let i = 0; i < 24; i++) { const d = two.makeCircle(540, 540, 12); d.fill = '#b08d57'; d.noStroke(); dots.push(d); }
+window.__D = 4;
+window.seek = async (t) => {
+  rings.forEach((c, i) => { const s = 1 + 0.08 * Math.sin(t * 2 - i * 0.45); c.scale = s; });
+  dots.forEach((d, i) => { const a = (i / dots.length) * Math.PI * 2 + t * 0.9; const r = 300 + 60 * Math.sin(t * 1.5 + i);
+    d.translation.set(540 + Math.cos(a) * r, 540 + Math.sin(a) * r); });
+  two.update();
+};
+seek(0);
+</script>
+</body></html>

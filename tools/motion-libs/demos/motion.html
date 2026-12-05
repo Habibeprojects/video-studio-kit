@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Motion spring seek demo</title>
+<style>
+  html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#f6f1e6;font-family:Georgia,serif;color:#1f2a24}
+  .tile{position:absolute;width:260px;height:260px;border-radius:40px;background:#1f5c55;color:#f6f1e6;display:grid;place-items:center;font-size:44px}
+  #a{left:120px;top:200px} #b{left:410px;top:200px;background:#9a3b22} #c{left:700px;top:200px;background:#b08d57}
+  h1{position:absolute;left:120px;top:640px;font-weight:400;font-size:84px;margin:0}
+</style></head>
+<body>
+<div class="tile" id="a">post</div><div class="tile" id="b">reply</div><div class="tile" id="c">book</div>
+<h1 id="h">Springs, scrubbed.</h1>
+<script src="../node_modules/motion/dist/motion.js"></script>
+<script>
+// Motion: animate() returns controls; pause them and set controls.time (seconds) to scrub, springs included.
+const { animate } = Motion;
+const anims = [
+  animate('#a', { y: [400, 0], scale: [0.6, 1] }, { type: 'spring', stiffness: 180, damping: 12, delay: 0.1 }),
+  animate('#b', { y: [400, 0], scale: [0.6, 1] }, { type: 'spring', stiffness: 180, damping: 12, delay: 0.35 }),
+  animate('#c', { y: [400, 0], scale: [0.6, 1] }, { type: 'spring', stiffness: 180, damping: 12, delay: 0.6 }),
+  animate('#h', { opacity: [0, 1], x: [-60, 0] }, { duration: 0.8, delay: 1.2, ease: 'easeOut' }),
+];
+anims.forEach(a => a.pause());
+window.__D = 3;
+window.seek = async (t) => { anims.forEach(a => { a.time = t; }); await new Promise(r => requestAnimationFrame(() => r())); };
+seek(0);
+</script>
+</body></html>

@@ -1,0 +1,399 @@
+{
+  "title": "Video Studio Course",
+  "slug": "video-studio-course",
+  "lang": "en",
+  "headline": "One sentence in, a checked video out",
+  "highlight": "a checked video out",
+  "lead": "You type what you want in Claude Code. The video-director skill picks one type and one emotion, writes the brief, and hands the job to the skill or kit that owns that format. Tools on your Mac render, voice and check the file. The honest part: money and publishing stay with you. Flow credits, paid voices and every post wait for your yes, and Claude cannot hear audio, so your ears decide the final take.",
+  "stats": [
+    { "value": "20", "label": "video skills installed in ~/.claude/skills", "source": "installer skill list, 5 Dec 2026", "color": "blue" },
+    { "value": "5", "label": "script-in, reel-out kits", "source": "kits/ folder: mindset, fenn, wireframe, palette, psych-duo, 5 Dec 2026", "color": "violet" },
+    { "value": "21 of 22", "label": "doctor checks passed inside Claude's sandbox", "source": "bash tools/doctor.sh, run 5 Dec 2026; the Chromium line passes only in a terminal", "color": "green" },
+    { "value": "1,270", "label": "proven image and video prompts in the vault", "source": "prompt-vault skill, 5 Dec 2026", "color": "yellow" }
+  ],
+  "start": {
+    "title": "Start here",
+    "moves": [
+      { "bold": "Check the install.", "text": "In the studio folder run `source tools/env.sh`, then `bash tools/doctor.sh`. Every line should say PASS. About a minute." },
+      { "bold": "Ask for one video in one sentence.", "text": "Say who it is for, the platform and the feeling you want. video-director does the rest of the planning." },
+      { "bold": "Run the free path first.", "text": "Use a kit's `voice-free` step (Kokoro, no credits) before you spend any ElevenLabs or Flow credits." }
+    ]
+  },
+  "lessons": [
+    {
+      "nav": "Installed",
+      "title": "What the installer put on your Mac",
+      "icon": "gear",
+      "color": "blue",
+      "minutes": 2,
+      "lead": "The studio is one folder. Skills tell Claude how to work, kits run whole formats, and tools do the rendering and checking underneath.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "layers",
+            "title": "What rests on what",
+            "desc": "Skills sit on kits, kits sit on tools, and tools sit on your Mac.",
+            "callout": "You talk to this layer",
+            "layers": [
+              { "title": "20 skills", "text": "how Claude works", "color": "blue" },
+              { "title": "5 kits", "text": "script in, reel out", "color": "violet" },
+              { "title": "Studio tools", "text": "ffmpeg, Python, Chromium", "color": "green" },
+              { "title": "Your Mac", "text": "Claude Code, Node 18+", "status": "Installer checks it", "color": "gray" }
+            ],
+            "footnote": "doctor.sh checks the bottom two layers"
+          }
+        },
+        {
+          "type": "table",
+          "heading": "The tools layer",
+          "heading_icon": "terminal",
+          "head": ["Tool", "What it does", "Where"],
+          "rows": [
+            ["ffmpeg + ffprobe", "Cut, mix and encode; burns captions (libass) and text (drawtext)", "`tools/bin`"],
+            ["Python 3.12 venv", "faster-whisper word times, yt-dlp, PySceneDetect, auto-editor, MediaPipe, OpenCV", "`tools/venv`"],
+            ["Playwright + Chromium", "Renders film pages frame by frame", "`tools/node`"],
+            ["Kokoro TTS", "Free local voice, no account", "`tools/kokoro_tts.py`"],
+            ["eyes.py and ears.py", "Measure what a reel shows and sounds like", "`tools/`"],
+            ["Rhubarb Lip Sync", "Mouth shapes for the talking mascot", "`tools/rhubarb-mac`"],
+            ["motion-libs", "anime.js, Motion, three.js, Lottie, Konva, two.js, Proton, gifenc", "`tools/motion-libs`"]
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Your first three commands",
+          "heading_icon": "terminal",
+          "items": [
+            { "intro": "Put the tools on PATH (run in the studio folder, in every new terminal).", "text": "source tools/env.sh" },
+            { "intro": "Check every tool and skill. Ran here on 5 Dec 2026: 21 PASS, Chromium fails only inside Claude's sandbox.", "text": "bash tools/doctor.sh" },
+            { "intro": "Make a project with BRIEF, TREATMENT, TIMELINE and PROGRESS notes.", "text": "bash tools/new_project.sh \"my-film\"" }
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Install or update",
+          "heading_icon": "loop",
+          "items": [
+            { "intro": "Install on a new Mac (tested 5 Dec 2026 on a fresh clone: about 6 minutes).", "text": "git clone https://github.com/Habibeprojects/video-studio-kit.git ~/video-studio && bash ~/video-studio/install.sh" },
+            { "intro": "Update later (pulls new skills and kits; safe to re-run).", "text": "cd ~/video-studio && git pull && bash install.sh" }
+          ]
+        },
+        { "type": "note", "title": "Chromium runs in a terminal", "text": "Claude's Bash sandbox on the Mac cannot start Chromium or download models. Steps marked TERMINAL PANEL (stills, film, render) run in your terminal, or Claude runs them there with `run_in_terminal`.", "color": "yellow", "icon": "warning" }
+      ]
+    },
+    {
+      "nav": "Director",
+      "title": "Decide before you make",
+      "icon": "target",
+      "color": "yellow",
+      "minutes": 2,
+      "lead": "video-director is the one door in. It audits the request, picks one type and one emotion, writes the notes, and hands off to the skill that owns the structure.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "decision",
+            "title": "The director's three gates",
+            "desc": "A request passes three questions before anything is made.",
+            "start": "Your sentence",
+            "aside": "Ask only what changes the video",
+            "questions": [
+              { "ask": "Goal clear?", "pass": "yes", "exit": { "title": "One question", "text": "in one message" } },
+              { "ask": "Has a source?", "pass": "yes", "exit": { "title": "Find the fact", "text": "or drop the claim" } },
+              { "ask": "Spend agreed?", "pass": "yes", "exit": { "title": "Ask first", "text": "plan and credits" } }
+            ],
+            "final": { "title": "Hand off", "text": "BRIEF + TREATMENT", "good": true }
+          }
+        },
+        {
+          "type": "terms",
+          "items": [
+            { "term": "BRIEF.md", "meaning": "Goal, facts with sources, and the money agreement. Another chat continues from it.", "color": "blue" },
+            { "term": "TREATMENT.md", "meaning": "The idea, type, emotion, which skill owns the structure, and beats with meaning.", "color": "violet" },
+            { "term": "PROGRESS.md", "meaning": "What was made, what was spent, what is next.", "color": "green" }
+          ]
+        },
+        {
+          "type": "cards",
+          "heading": "Eight emotions, pick one",
+          "heading_icon": "star",
+          "items": [
+            { "title": "Trust", "icon": "check", "color": "blue", "text": "Calm voice, soft music, few slow moves, the outcome stated plainly." },
+            { "title": "Hype", "icon": "megaphone", "color": "red", "text": "Biggest number first, 120-130 BPM beat, fast cuts." },
+            { "title": "Funny", "icon": "person", "color": "yellow", "text": "Setup on screen at once, a hold after the punchline." },
+            { "title": "Urgent", "icon": "warning", "color": "red", "text": "The risk in one line, red only on the risk." },
+            { "title": "Also", "icon": "bulb", "color": "violet", "text": "Inspiring, warm, curious and proof each have their own profile in the skill." }
+          ]
+        },
+        { "type": "note", "title": "Every layer must agree", "text": "Watch the first 3 seconds and name the feeling. A calm voice over hype motion reads as a mistake: find the layer that disagrees and change it.", "color": "blue", "icon": "target" }
+      ]
+    },
+    {
+      "nav": "Formats",
+      "title": "Pick the format, then the owner",
+      "icon": "flag",
+      "color": "violet",
+      "minutes": 3,
+      "lead": "Each format has one skill or kit that owns its structure. Other skills only supply parts, like a voice or a clip.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "map",
+            "title": "Request to owner",
+            "desc": "What you ask for decides which skill or kit builds it.",
+            "headers": ["You ask for", "Format", "Owner"],
+            "source": { "title": "video-director", "text": "routes it", "icon": "target" },
+            "rows": [
+              { "middle": { "title": "X vs Y loop", "text": "silent GIF" }, "right": { "title": "infographic-gif" } },
+              { "middle": { "title": "Mascot explainer", "text": "narrated film" }, "right": { "title": "motion-film" } },
+              { "middle": { "title": "Mindset reel", "text": "faceless 9:16" }, "right": { "title": "a reel kit" } },
+              { "middle": { "title": "App walkthrough", "text": "screen + voice" }, "right": { "title": "app-demo-video" } },
+              { "middle": { "title": "Long video", "text": "cut into shorts" }, "right": { "title": "long-to-shorts" } }
+            ]
+          },
+          "caption": "infographic-gif is short for the animated-infographic-gif skill."
+        },
+        {
+          "type": "table",
+          "heading": "The five kits",
+          "heading_icon": "gear",
+          "head": ["Kit", "Looks like", "Command flow (from the studio root)"],
+          "rows": [
+            ["mindset-reel", "B&W glowing line-art character, deep narrator, one red word", "`reel.sh new` → `voice-free` or `voice-file` → `check` → `jobs` + Flow → `clips` → `compose`"],
+            ["fenn-explainer", "Pinned title, one card per line, talking fox in a circle", "`explainer.sh new` → `voice-free` → `lipsync` → `stills` → `page` → `compose`"],
+            ["wireframe-reel", "Glowing wireframe objects in a 16:9 box, calm narrator", "`reel.sh new` → `images` → `clip-jobs` → `voice` → `check` → `film` → `review`"],
+            ["palette-reel", "Three brand sites build in their own colours, accent lands last", "`reel.sh new` → `sample` → `voice-free` → `check` → `stills` → `render` → `review`"],
+            ["psych-duo", "Two-character colour cartoon, one word at a time", "`reel.sh new` → `voice-free` → `check` → `jobs` + Flow → `clips` → `compose`"]
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Start a kit reel",
+          "heading_icon": "terminal",
+          "items": [
+            { "intro": "Mindset reel: makes mindset-reels/<name>/script.json.", "text": "bash kits/mindset-reel/reel.sh new my-reel" },
+            { "intro": "Any kit prints its full command list when run with no step.", "text": "bash kits/palette-reel/reel.sh" }
+          ]
+        },
+        { "type": "note", "title": "Our own look", "text": "A reference gives structure and timing only. Never copy its brand, cast, wording or music.", "color": "violet", "icon": "lock" }
+      ]
+    },
+    {
+      "nav": "Art + clips",
+      "title": "Art and clips come from Google Flow",
+      "icon": "star",
+      "color": "green",
+      "minutes": 2,
+      "lead": "Every image and video clip is made in Google Flow in your browser, on your Flow plan. The Gemini API is for voice only, and a hook blocks it for images and video.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "steps",
+            "title": "Same character in every clip",
+            "desc": "A character sheet comes first, and every later clip starts from a saved frame.",
+            "items": [
+              { "title": "1. Plan", "text": "list and credits", "icon": "calendar" },
+              { "title": "2. Sheet", "text": "character first", "icon": "person" },
+              { "title": "3. Approve", "text": "Flow confirm card", "icon": "money" },
+              { "title": "4. Save frame", "text": "start next clip", "icon": "loop" },
+              { "title": "5. Text on top", "text": "drawn by the page", "icon": "page" }
+            ]
+          }
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Always", "icon": "check", "color": "green", "bullets": ["Say the plan and its credits before a batch", "Click Approve on each card, never Always approve", "Log every spend in PROGRESS.md"] },
+            { "title": "Never", "icon": "cross", "color": "red", "bullets": ["Text or numbers in generated art", "Real people, brands or trademarks", "Overwrite a downloaded take"] }
+          ]
+        },
+        {
+          "type": "copy",
+          "heading": "Find a proven look first",
+          "heading_icon": "search",
+          "items": [
+            { "intro": "Search the prompt vault, then copy only the craft (light, lens, camera move) and swap in your real subject.", "text": "python3 ~/.claude/skills/prompt-vault/scripts/vault.py search golden hour" }
+          ]
+        },
+        { "type": "note", "title": "Blocked is a stop", "text": "If Flow cannot be used, Claude says so at once. It never swaps in another image source without your choice.", "color": "red", "icon": "warning" }
+      ]
+    },
+    {
+      "nav": "Voice",
+      "title": "A voice that sounds human, checked without ears",
+      "icon": "megaphone",
+      "color": "red",
+      "minutes": 3,
+      "lead": "Realism comes, in order, from the right voice, a script written for the ear, a clean take, and a person listening. Claude measures; you listen.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "doors",
+            "title": "Free voice or paid voice",
+            "desc": "Both routes end in the same measured check before the film is built.",
+            "start": { "title": "script.json", "text": "lines for the ear", "icon": "page" },
+            "end": { "title": "You listen", "text": "pick the take" },
+            "lanes": [
+              { "caption": "No credits", "color": "green", "first": { "title": "Kokoro", "text": "voice-free step" }, "second": { "title": "ears.py", "text": "pace and synth" } },
+              { "caption": "Ask first", "color": "yellow", "first": { "title": "ElevenLabs", "text": "connector, 2 takes" }, "second": { "title": "ears.py", "text": "pace and synth" } }
+            ]
+          }
+        },
+        {
+          "type": "copy",
+          "heading": "Commands",
+          "heading_icon": "terminal",
+          "items": [
+            { "intro": "The installer already sets up the free voice and ears. Run this only if doctor says MISSING.", "text": "bash tools/setup_ears_voice.sh" },
+            { "intro": "Audition free voices on one line.", "text": "python -I tools/kokoro_tts.py --audition \"One sentence in, a checked video out.\" --voices am_onyx,bm_george --out auditions" },
+            { "intro": "Hear what a file sounds like, as numbers.", "text": "HF_HUB_OFFLINE=1 python -I tools/ears.py out/my-reel.mp4 --json ears.json" },
+            { "intro": "See what a reel shows: boxes, cuts, motion, caption times.", "text": "python -I tools/eyes.py out/my-reel.mp4 eyes.json" }
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Read the numbers", "icon": "chart", "color": "blue", "bullets": ["Words per minute against the kit's target", "Speech synthesizer score: lower sounds more natural", "Pauses 0.5 to 1.5 s, no dead air"] },
+            { "title": "Keys and licence", "icon": "lock", "color": "red", "bullets": ["API keys stay in your environment, never in chat", "ElevenLabs free-plan audio is non-commercial", "Clone only your own voice, with consent"] }
+          ]
+        }
+      ]
+    },
+    {
+      "nav": "Films + GIFs",
+      "title": "Films and GIFs: every move means something",
+      "icon": "bulb",
+      "color": "blue",
+      "minutes": 2,
+      "lead": "motion-film and animated-infographic-gif build a web page whose every frame is a function of time, then Chromium renders it. Graphics are bound to spoken words, so a re-voiced line moves its graphics with it.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "merge",
+            "title": "How a film page is made",
+            "desc": "Word timings, Flow art and the shared kit meet in one page that renders to a file.",
+            "inputs": [
+              { "title": "Voice", "text": "word times", "icon": "megaphone" },
+              { "title": "Flow art", "text": "sheets and clips", "icon": "star" },
+              { "title": "Shared kit", "text": "explainer-video", "icon": "gear" }
+            ],
+            "hub": { "title": "Film page", "text": "seek(t)" },
+            "result": { "title": "MP4 or GIF", "text": "plus contact sheet" },
+            "footnote": "Motion libraries live in tools/motion-libs"
+          }
+        },
+        {
+          "type": "checklist",
+          "heading": "Phone rules before you render",
+          "heading_icon": "check",
+          "items": [
+            { "bold": "Payoff in 1.5 s.", "text": "The first frame already shows the finished idea." },
+            { "bold": "Big text.", "text": "Nothing meant to be read under 34 px at 1080 wide; 44+ for the key line." },
+            { "bold": "Vertical is its own layout.", "text": "Never a square letterboxed." },
+            { "bold": "A meaning table first.", "text": "Line, what moves, what it means. No decorative motion." },
+            { "bold": "One sourced claim per GIF.", "text": "Quoted word for word, source in the footer." }
+          ]
+        },
+        { "type": "note", "title": "Never overwrite", "text": "A hook blocks ffmpeg writing over its own input. Delivered files get a new version name or move to archive/.", "color": "yellow", "icon": "lock" }
+      ]
+    },
+    {
+      "nav": "Ship + learn",
+      "title": "Repurpose, publish, measure",
+      "icon": "loop",
+      "color": "violet",
+      "minutes": 2,
+      "lead": "Attention is not the goal; leads and bookings are. Find what works, make your own version from the pattern, post on your yes, and feed the numbers back.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "loop",
+            "title": "The studio loop",
+            "desc": "Research, make, publish and measure, then start again with what you learned.",
+            "center": { "title": "Leads, not", "text": "just views" },
+            "steps": [
+              { "title": "1. Find", "text": "viral-patterns", "icon": "search" },
+              { "title": "2. Make", "text": "director + owner", "icon": "gear" },
+              { "title": "3. Post", "text": "on your yes", "icon": "send" },
+              { "title": "4. Measure", "text": "real numbers", "icon": "chart" }
+            ]
+          }
+        },
+        {
+          "type": "table",
+          "head": ["Skill", "Use it to"],
+          "rows": [
+            ["long-to-shorts", "Cut a talk or tour into vertical shorts with face reframing and word captions"],
+            ["long-lesson-video", "Stitch segments into a 3-30 minute lesson with chapters and one voice"],
+            ["app-demo-video", "Record a narrated walkthrough of a web app, test accounts only"],
+            ["viral-patterns", "Log real metrics and extract the pattern, never the content"],
+            ["linkedin-publish", "Post from your signed-in Chrome after your yes for that exact post"]
+          ]
+        },
+        { "type": "note", "title": "Nothing is posted by an agent", "text": "Claude sets the post up and asks once with the exact text, media and first comment. The Post click waits for your yes.", "color": "red", "icon": "warning" }
+      ]
+    },
+    {
+      "nav": "Example",
+      "title": "Worked example: a who-pays GIF",
+      "icon": "check",
+      "color": "green",
+      "minutes": 3,
+      "lead": "A real project from this studio (19 Nov 2026): an AI assistant versus an AI agent, and who pays when the agent is tricked. One quoted clause from a bank agreement, two robot mascots, a 4:5 loop.",
+      "blocks": [
+        {
+          "type": "diagram",
+          "diagram": {
+            "recipe": "steps",
+            "title": "From one claim to a posted GIF",
+            "desc": "A sourced claim becomes a page, gets Flow poses, renders, passes its checks and waits for a yes.",
+            "items": [
+              { "title": "1. Claim", "text": "quoted, dated", "icon": "search" },
+              { "title": "2. BRIEF", "text": "beats + credits", "icon": "page" },
+              { "title": "3. Page", "text": "placeholder art", "icon": "gear" },
+              { "title": "4. Poses", "text": "Flow sheet", "icon": "star" },
+              { "title": "5. Render", "text": "make_gif.sh", "icon": "terminal" },
+              { "title": "6. Check", "text": "first + sheet", "icon": "check" }
+            ]
+          },
+          "caption": "The poses cost 0 credits (Nano Banana Pro images, per the project's BRIEF.md). The amount shown in the GIF was labelled an illustration."
+        },
+        {
+          "type": "moves",
+          "heading": "Your capstone",
+          "heading_icon": "flag",
+          "items": [
+            "Pick one fact you can quote from a primary source, with its date.",
+            "Ask Claude: \"Make a looping X vs Y GIF about this for LinkedIn, trust emotion.\"",
+            "Approve the BRIEF and the credit plan before any Flow spend.",
+            "Read the first frame and the contact sheet: every beat readable, loop end matches frame 0, under 9 MB.",
+            "Post it yourself, or say yes to linkedin-publish for that exact post."
+          ]
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    { "q": "You want a reel. Where do you start?", "options": ["Open Google Flow", "Ask video-director in one sentence", "Run reel.sh compose"], "answer": 1, "why": "The director picks one type and one emotion, writes BRIEF and TREATMENT, then hands off to the owner." },
+    { "q": "A clip needs a price shown on screen. How?", "options": ["Put it in the Flow prompt", "Draw it on the page in code", "Ask the Gemini API"], "answer": 1, "why": "Flow's models garble words and numbers, and the Gemini API is for voice only." },
+    { "q": "The stills step fails when Claude runs it. Why, most likely?", "options": ["The kit is broken", "Chromium cannot start in Claude's sandbox", "The voice is too long"], "answer": 1, "why": "Steps marked TERMINAL PANEL run in your terminal, not in Claude's Bash sandbox." },
+    { "q": "The ElevenLabs take scores high on Speech synthesizer. What does it mean?", "options": ["It sounds more synthetic", "It sounds more natural", "It is too loud"], "answer": 0, "why": "Lower is more natural. Try another take or voice, and let your ear decide." },
+    { "q": "The film is ready. Who clicks Post?", "options": ["Claude, automatically", "You, or Claude after your yes for that exact post", "Nobody needs to"], "answer": 1, "why": "Publishing is always the user's decision." }
+  ],
+  "sources": {
+    "intro": "Everything here comes from the studio's own files, read on 5 Dec 2026.",
+    "items": [
+      "`README.md` in the studio root: the skill-for-job table and folder map",
+      "`tools/env.sh`, `tools/doctor.sh` (run 5 Dec 2026), `tools/new_project.sh`, `tools/setup_ears_voice.sh`, `tools/kokoro_tts.py`, `tools/eyes.py`, `tools/ears.py`",
+      "`tools/motion-libs/README.md`: library list",
+      "`kits/*/README.md` and the command headers of `reel.sh` and `explainer.sh`",
+      "Skills: video-director (and `references/emotions.md`), google-flow, voice-director, motion-film, animated-infographic-gif, video-voiceover, long-to-shorts, long-lesson-video, app-demo-video, linkedin-publish, viral-patterns, prompt-vault",
+      "`who-pays-gif/BRIEF.md` for the worked example"
+    ]
+  }
+}

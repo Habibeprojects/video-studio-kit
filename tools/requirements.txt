@@ -1,0 +1,7 @@
+faster-whisper
+yt-dlp
+scenedetect
+opencv-python-headless
+auto-editor
+mediapipe
+av>=11,<16  # faster-whisper 1.2 calls av.open(metadata_errors=...), removed in PyAV 16+

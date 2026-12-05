@@ -1,0 +1,30 @@
+{
+ "_note": "Example = palette-reels/v3 (hotels, 4 Dec 2026). Exactly 3 sections. Every fact needs a source in BRIEF.md. sw = [name, hex, role] x 3, the 3rd is the accent; trig = the spoken word that drops each swatch (must be in script.json, after the section starts); pick = where the eyedropper lands on the photo for each colour [selector, u, v] (0-1 across/down the image; use the same u,v as `reel.sh sample`); factWord = spoken word that shows the fact; pos = photo focus [x%, y%] while full screen; f = short id; site = site/<site>.html.",
+ "handle": "elhabib.dev",
+ "kind": "Concept redesign",
+ "note": "Concept redesign · not affiliated with the hotel · photos: the hotel's own",
+ "hook": {"lines": ["3 legendary Moroccan hotels.", "Redesigned in their own colours."], "word": "redesigned"},
+ "keyword": "PALETTE",
+ "ctaWord": "Comment",
+ "ctaSub": "All three palettes, hex codes and prompts",
+ "sections": [
+  {"line": "s1", "f": "mam", "site": "example-mamounia", "img": "mam-hero.jpg", "pos": [50, 50], "tab": "La Mamounia · concept",
+   "brand": "La Mamounia", "font": "'Bodoni Moda', serif", "loc": "Marrakech · Palace hotel",
+   "factWord": "Hitchcock", "yr": "1956", "fact": "Hitchcock filmed <i>The Man Who Knew Too Much</i> here.", "niche": "Hitchcock filmed here in 1956",
+   "sw": [["Terracotta", "#985E4C", "Type"], ["Ivory", "#E7E2E9", "Ground"], ["Turquoise", "#40B7C5", "Accent"]],
+   "trig": ["Terracotta", "ivory", "turquoise"],
+   "pick": [[".photo img", 0.03, 0.45], [".photo img", 0.30, 0.15], [".photo img", 0.30, 0.75]]},
+  {"line": "s2", "f": "aman", "site": "amanjena", "img": "aman-hero.jpg", "pos": [47, 50], "tab": "Amanjena · concept",
+   "brand": "Amanjena", "font": "Italiana, serif", "loc": "Palmeraie, Marrakech · Resort & spa",
+   "factWord": "first", "yr": "2000", "fact": "Aman's first resort in Africa.", "niche": "Aman's first resort in Africa",
+   "sw": [["Rose Clay", "#FBB66D", "Panels"], ["Honey Stone", "#D1C2A4", "Ground"], ["Jade", "#1A2F1B", "Accent"]],
+   "trig": ["Rose", "honey", "jade"],
+   "pick": [[".photo img", 0.42, 0.47], [".photo img", 0.38, 0.50], [".photo img", 0.45, 0.72]]},
+  {"line": "s3", "f": "tam", "site": "tamadot", "img": "tam-hero.jpg", "pos": [22, 50], "tab": "Kasbah Tamadot · concept",
+   "brand": "Kasbah Tamadot", "font": "'Young Serif', serif", "osize": 98, "loc": "High Atlas · Mountain retreat & spa",
+   "factWord": "Branson", "yr": "1998", "fact": "Richard Branson bought it.", "niche": "Bought by Richard Branson in 1998",
+   "sw": [["Kasbah Red", "#6F392D", "Type"], ["Atlas Dusk", "#B86954", "Details"], ["Pool Blue", "#1F7589", "Accent"]],
+   "trig": ["red", "dusk", "blue"],
+   "pick": [[".photo img", 0.04, 0.25], [".photo img", 0.75, 0.16], [".photo img", 0.25, 0.62]]}
+ ]
+}

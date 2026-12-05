@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Palette reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Italiana&family=Young+Serif&display=swap" rel="stylesheet">
+<!-- Palette reel (kit kits/palette-reel, from v3 hotels 4 Dec 2026), 1080x1920. All content comes from ../palettes.json. Contract: window.__D, async window.seek(t), body[data-ready="1"].
+     Each section: the hotel's own photo full screen with its name and one checked fact, then the photo flies into a
+     browser window where a concept redesign (../site/*.html, driven by window.stage / window.pointOn) builds in the
+     three colours sampled from that photo. Word times: ../voiceover/words.js. Concept redesigns, not affiliated. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4F3F0; color: #161514;
+    font-family: Geist, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+  .top { left: 60px; right: 60px; top: 176px; display: flex; justify-content: space-between; align-items: center; font-size: 25px; font-weight: 500; z-index: 40; }
+  .top .me { display: flex; align-items: center; gap: 12px; }
+  .top .me i { width: 10px; height: 10px; border-radius: 50%; background: currentColor; display: block; }
+  .top .st { opacity: .72; display: flex; gap: 14px; }
+  .top .st b { font-family: "Geist Mono"; font-weight: 500; opacity: 1; }
+
+  .title { left: 60px; right: 60px; top: 236px; height: 220px; }
+  .title > div { position: absolute; left: 0; top: 0; width: 100%; }
+  .tname { font-size: 100px; line-height: 1.05; letter-spacing: -.015em; white-space: nowrap; }
+  .tniche { margin-top: 16px; font-size: 30px; color: #6E6A63; display: flex; align-items: center; gap: 14px; }
+  .tniche i { width: 34px; height: 2px; background: #161514; display: block; }
+
+  .sw { top: 486px; width: 300px; height: 214px; border-radius: 22px; overflow: hidden; }
+  .sw .empty { position: absolute; inset: 0; border: 2px dashed #CFCAC2; border-radius: 22px; }
+  .sw .fill { position: absolute; inset: 0; padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 22px; box-shadow: inset 0 0 0 1.5px rgba(22,21,20,.08); }
+  .sw .nm { font-size: 30px; font-weight: 600; letter-spacing: -.01em; line-height: 1.05; }
+  .sw .rl { font-size: 19px; opacity: .72; margin-top: 6px; }
+  .sw .hx { font-family: "Geist Mono"; font-size: 26px; letter-spacing: .02em; }
+
+  .win { left: 60px; top: 760px; width: 960px; height: 640px; border-radius: 18px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 0 rgba(0,0,0,.03), 0 40px 90px rgba(30,25,20,.18), 0 0 0 1px rgba(0,0,0,.06); }
+  .chrome { height: 40px; background: #EDEBE7; display: flex; align-items: center; padding: 0 16px; gap: 8px; border-bottom: 1px solid #DDD9D2; }
+  .chrome i { width: 12px; height: 12px; border-radius: 50%; background: #D3CEC6; display: block; }
+  .chrome .tab { margin-left: 18px; background: #fff; border-radius: 8px 8px 0 0; height: 32px; align-self: flex-end; padding: 0 18px;
+    display: flex; align-items: center; font-size: 15px; color: #3B3833; min-width: 280px; }
+  .view { position: absolute; left: 0; top: 40px; width: 960px; height: 600px; overflow: hidden; }
+  .view iframe { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; border: 0; transform: scale(.666667); transform-origin: 0 0; }
+  .note { left: 60px; right: 60px; top: 1418px; font-size: 19px; color: #8A857D; text-align: center; }
+
+  /* full-screen photo layer: hook strips and section openers */
+  .full { overflow: hidden; z-index: 30; }
+  .full img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .full .shade { position: absolute; inset: 0; background: linear-gradient(rgba(10,8,6,.66), rgba(10,8,6,.3) 26%, rgba(10,8,6,0) 40%, rgba(10,8,6,0) 50%, rgba(10,8,6,.78)); }
+  .open { left: 0; top: 0; width: 1080px; height: 1920px; z-index: 35; color: #fff; pointer-events: none; }
+  .open > div { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .onum { position: absolute; left: 60px; top: 290px; font-family: "Geist Mono"; font-size: 26px; letter-spacing: .08em; opacity: .85; }
+  .ohead { position: absolute; left: 56px; right: 40px; top: 330px; }
+  .oname { font-size: 120px; line-height: 1.02; letter-spacing: -.02em; white-space: nowrap; text-shadow: 0 4px 40px rgba(0,0,0,.3); }
+  .oloc { margin: 18px 0 0 4px; font-size: 32px; font-weight: 500; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+  .fact { position: absolute; left: 60px; right: 60px; top: 1040px; }
+  .fact .yr { font-size: 230px; line-height: .9; letter-spacing: -.03em; }
+  .fact .tx { margin-top: 26px; font-size: 46px; line-height: 1.15; font-weight: 500; letter-spacing: -.015em; max-width: 900px; }
+  .hookt { position: absolute; left: 60px; right: 60px; top: 1010px; font-size: 92px; font-weight: 600; letter-spacing: -.035em; line-height: 1.02; }
+  .hookt span { display: block; }
+
+  .loupe { width: 92px; height: 92px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 0 1px rgba(0,0,0,.15);
+    margin: -46px 0 0 -46px; z-index: 20; }
+  .loupe::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.4); }
+  .drop { width: 46px; height: 46px; margin: 30px 0 0 30px; z-index: 21; }
+
+  #cta { left: 150px; top: 860px; width: 780px; height: 420px; background: #fff; border-radius: 28px; z-index: 45;
+    box-shadow: 0 50px 120px rgba(20,16,12,.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  #cta .c1 { font-size: 30px; color: #6E6A63; }
+  #cta .c2 { font-size: 112px; font-weight: 600; letter-spacing: -.045em; line-height: 1; }
+  #cta .pals { display: flex; gap: 30px; margin-top: 8px; }
+  #cta .pal { display: flex; }
+  #cta .pal i { width: 44px; height: 44px; border-radius: 50%; display: block; margin-left: -10px; border: 3px solid #fff; }
+  #cta .c3 { font-size: 26px; color: #3B3833; }
+
+  #cap { left: 60px; right: 60px; top: 1470px; height: 150px; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; z-index: 42;
+    gap: 6px 16px; font-size: 56px; font-weight: 600; letter-spacing: -.025em; line-height: 1.12; text-align: center; }
+</style>
+</head>
+<body>
+<div class="abs top" id="topbar"><div class="me"><i></i><span id="handle"></span></div><div class="st"><span id="kind"></span> <b id="cnt">00 / 03</b></div></div>
+
+<div class="abs title" id="title"></div>
+<div id="sws"></div>
+
+<div class="abs win">
+  <div class="chrome"><i></i><i></i><i></i><div class="tab" id="tab"></div></div>
+  <div class="view" id="view">
+  </div>
+</div>
+<div class="abs note" id="note"></div>
+<div class="abs loupe" id="loupe"></div>
+<svg class="abs drop" id="drop" viewBox="0 0 24 24" fill="#fff" stroke="#161514" stroke-width="1.3" stroke-linejoin="round">
+  <path d="M15.5 3.5l5 5-2 2-1-1-7.8 7.8c-.6.6-1.2.9-2 1L5 18.7 3.6 20.1l-.7-.7 1.4-1.4.4-2.7c.1-.8.4-1.4 1-2l7.8-7.8-1-1z"/>
+</svg>
+
+<div id="fulls"></div>
+<div class="abs open" id="open"></div>
+
+<div class="abs" id="cta">
+  <div class="c1">Comment</div>
+  <div class="c2" id="kw"></div>
+  <div class="pals" id="pals"></div>
+  <div class="c3" id="ctasub"></div>
+</div>
+
+<div class="abs" id="cap"></div>
+
+<script src="../voiceover/words.js"></script>
+<script>
+(async () => {
+const CFG = await (await fetch('../palettes.json')).json();   // brands, facts, colours, picks: see the kit README
+const SECS = CFG.sections;
+const N = SECS.length, NN = String(N).padStart(2, '0');
+SECS.forEach(s => { const f = document.createElement('iframe'); f.id = 'f-' + s.f; f.src = '../site/' + s.site + '.html'; document.getElementById('view').append(f); });
+document.getElementById('handle').textContent = CFG.handle;
+document.getElementById('kind').textContent = CFG.kind;
+document.getElementById('note').textContent = CFG.note;
+document.getElementById('kw').textContent = CFG.keyword;
+document.getElementById('ctasub').textContent = CFG.ctaSub;
+
+// ---------- timing ----------
+const T = window.TIMING, W = T.words, L = {}; T.lines.forEach(l => L[l.id] = l);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9']/g, '');
+const at = (w, from = 0) => { const x = W.find(o => o.s >= from - .01 && norm(o.w) === norm(w)); if (!x) throw new Error('word ' + w); return x.s; };
+SECS.forEach(s => { s.start = L[s.line].s; s.t = s.trig.map(w => at(w, s.start)); s.ft = at(s.factWord, s.start);
+  s.fly0 = s.t[0] - .85; s.fly1 = s.t[0] - .15; });
+const H = { red: at(CFG.hook.word), end: L.hook.e };
+const CTA = at(CFG.ctaWord || 'Comment', L.cta.s);
+const D = window.__D = Math.round((L.cta.e + 1.5) * 10) / 10;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, s, d) => clamp((t - s) / d);
+const ease = x => 1 - Math.pow(1 - x, 3);
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const lum = h => { const [r, g, b] = hex(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+const ink = h => lum(h) > .4 ? '#161514' : '#FFFFFF';
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+
+// ---------- build ----------
+const titleEl = $('title'), openEl = $('open'), fullsEl = $('fulls');
+const hookT = el('div', 'hookt', CFG.hook.lines.map(x => `<span>${x}</span>`).join(''));
+const hookWrap = el('div'); hookWrap.append(hookT); openEl.append(hookWrap);
+SECS.forEach((s, i) => {
+  s.title = el('div', '', `<div class="tname" style="font-family:${s.font}">${s.brand}</div><div class="tniche"><i></i>${s.niche}</div>`);
+  titleEl.append(s.title);
+  s.frame = $('f-' + s.f);
+  s.full = el('div', 'abs full', `<img src="../site/img/${s.img}" alt=""><div class="shade"></div>`); fullsEl.append(s.full);
+  s.fimg = s.full.querySelector('img'); s.fshade = s.full.querySelector('.shade');
+  s.open = el('div', '', `<div class="onum">0${i + 1} / ${NN}</div><div class="ohead"><div class="oname" style="font-family:${s.font};font-size:${s.osize || 120}px">${s.brand}</div><div class="oloc">${s.loc}</div></div>
+    <div class="fact"><div class="yr" style="font-family:${s.font}">${s.yr}</div><div class="tx">${s.fact}</div></div>`);
+  openEl.append(s.open);
+  s.on = { num: s.open.querySelector('.onum'), name: s.open.querySelector('.oname'), loc: s.open.querySelector('.oloc'), fact: s.open.querySelector('.fact') };
+});
+const slots = [0, 1, 2].map(i => { const d = el('div', 'abs sw'); d.style.left = (60 + i * 330) + 'px';
+  const e = el('div', 'empty'), f = el('div', 'fill', '<div><div class="nm"></div><div class="rl"></div></div><div class="hx"></div>');
+  d.append(e, f); $('sws').append(d); return { d, e, f, nm: f.querySelector('.nm'), rl: f.querySelector('.rl'), hx: f.querySelector('.hx') }; });
+SECS.forEach(s => { const p = el('div', 'pal'); s.sw.forEach(([, h]) => { const i = el('i'); i.style.background = h; p.append(i); }); $('pals').append(p); });
+
+// captions
+const chunks = []; let cur = [];
+W.forEach((w, i) => { cur.push(w); const n = W[i + 1]; if (cur.length >= 4 || /[.,!?]$/.test(w.w) || !n || n.s - w.e > .45) { chunks.push(cur); cur = []; } });
+chunks.forEach((c, i) => { c.s = c[0].s - .06; c.e = chunks[i + 1] ? chunks[i + 1][0].s - .06 : c[c.length - 1].e + .8; });
+
+// ---------- wait for the three pages and the photos ----------
+await Promise.all(SECS.map(s => new Promise(r => { const f = s.frame; const ok = () => r();
+  if (f.contentDocument && f.contentDocument.readyState === 'complete' && f.contentWindow.stage) ok(); else f.addEventListener('load', ok); })));
+await Promise.all(SECS.map(s => s.frame.contentDocument.fonts.ready));
+await Promise.all(SECS.flatMap(s => [...s.frame.contentDocument.images, s.fimg].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
+SECS.forEach(s => { const w = s.frame.contentWindow; w.stage({ photo: 1, build: 1, accent: 1 });
+  const ph = s.frame.contentDocument.querySelector('.photo'), r = ph.getBoundingClientRect(), cs = w.getComputedStyle(ph), K = .666667;
+  const rad = v => v.split(' ').map(parseFloat);
+  const [rx, ry] = rad(cs.borderTopLeftRadius);
+  const op = w.getComputedStyle(ph.querySelector('img')).objectPosition.split(' ').map(parseFloat);
+  s.slot = { x: 60 + r.left * K, y: 800 + r.top * K, w: r.width * K, h: r.height * K, rx: (rx || 0) * K, ry: (isNaN(ry) ? rx : ry) * K, pos: op }; });
+
+// ---------- seek ----------
+const loupe = $('loupe'), drop = $('drop'), capEl = $('cap'), ctaEl = $('cta'), tab = $('tab'), cnt = $('cnt'), topbar = $('topbar');
+const S0 = SECS[0].start;
+const setSlot = (sl, sw, k, typed) => {
+  sl.f.style.background = sw[1]; sl.f.style.color = ink(sw[1]);
+  sl.nm.textContent = sw[0]; sl.rl.textContent = sw[2];
+  sl.hx.textContent = sw[1].slice(0, Math.max(1, Math.round(7 * typed)));
+  sl.f.style.opacity = k > 0 ? 1 : 0; sl.f.style.clipPath = `circle(${150 * ease(k)}% at 20% 20%)`;
+  sl.e.style.opacity = 1 - k;
+};
+const place = (s, x, y, w, h, rx, ry, pos, scale) => {
+  Object.assign(s.full.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px', display: 'block',
+    borderRadius: `${rx}px ${rx}px 0 0 / ${ry}px ${ry}px 0 0` });
+  s.fimg.style.objectPosition = `${pos[0]}% ${pos[1]}%`; s.fimg.style.transform = `scale(${scale})`;
+};
+
+window.seek = async (t) => {
+  let si = -1; SECS.forEach((s, i) => { if (t >= s.start - .45) si = i; });
+  const S = si >= 0 ? SECS[si] : SECS[0];
+
+  // ----- full-screen photo layers -----
+  let cover = 0; // how much a full-screen photo covers the screen (for caption / top bar colour)
+  SECS.forEach((s, i) => {
+    s.full.style.display = 'none'; s.open.style.opacity = 0;
+    const kb = 1.07 - .07 * prog(t, s.start - .45, s.fly0 - s.start + .45); // slow push-out while it is full screen
+    if (si < 0 || (si === 0 && t < S0 + .05)) {
+      // hook: three vertical strips rise in; strip 1 then widens to full screen
+      const rise = ease(prog(t, .05 + i * .14, .6));
+      const grow = io(prog(t, S0 - .45, .5));
+      let x = i * 360, w = 360;
+      if (i === 0) w = lerp(360, 1080, grow); else x = lerp(i * 360, 1080 + (i - 1) * 360, grow);
+      place(s, x, 1920 * (1 - rise), w, 1920, 0, 0, s.pos, 1.07);
+      s.full.style.opacity = 1; s.full.style.clipPath = ''; s.fshade.style.opacity = .55 + .45 * grow;
+      cover = Math.max(cover, rise);
+      return;
+    }
+    if (i !== si) return;
+    if (t < s.fly1 + .12) {
+      const k = io(prog(t, s.fly0, s.fly1 - s.fly0));
+      const sl = s.slot;
+      place(s, lerp(0, sl.x, k), lerp(0, sl.y, k), lerp(1080, sl.w, k), lerp(1920, sl.h, k), sl.rx * k, sl.ry * k,
+        [lerp(s.pos[0], sl.pos[0], k), lerp(s.pos[1], sl.pos[1], k)], lerp(kb, 1, k));
+      s.full.style.opacity = 1 - prog(t, s.fly1, .12);
+      s.fshade.style.opacity = 1 - k;
+      // the next hotel's photo wipes up over the previous site
+      const wipe = i === 0 ? 1 : io(prog(t, s.start - .45, .45));
+      s.full.style.clipPath = wipe < 1 ? `inset(${100 * (1 - wipe)}% 0 0 0)` : '';
+      cover = Math.max(cover, wipe * (1 - k));
+      // opener type
+      const kin = ease(prog(t, s.start - .2, .35)), kout = 1 - prog(t, s.fly0 - .15, .2);
+      s.open.style.opacity = kin * kout;
+      s.on.name.style.transform = `translateY(${40 * (1 - kin)}px)`;
+      const kf = ease(prog(t, s.ft - .08, .4));
+      s.on.fact.style.opacity = kf; s.on.fact.style.transform = `translateY(${60 * (1 - kf)}px)`;
+    }
+  });
+  const hk = si < 0 ? 1 : 1 - prog(t, S0 - .4, .25);
+  hookWrap.style.opacity = hk;
+  hookT.children[0].style.opacity = ease(prog(t, .15, .4));
+  hookT.children[1].style.opacity = ease(prog(t, H.red - .05, .35));
+  hookT.children[1].style.transform = `translateY(${30 * (1 - ease(prog(t, H.red - .05, .35)))}px)`;
+
+  const light = cover > .5;
+  topbar.style.color = light ? '#fff' : '#161514';
+  cnt.textContent = si < 0 ? `00 / ${NN}` : `0${si + 1} / ${NN}`;
+
+  // ----- titles above the window (after the photo has landed) -----
+  SECS.forEach((s, i) => { const k = (i === si) ? ease(prog(t, s.fly0 + .3, .45)) : (i === si - 1 ? 1 - prog(t, SECS[si].start - .45, .25) : 0);
+    s.title.style.opacity = k; s.title.style.transform = `translateY(${30 * (1 - k)}px)`; });
+
+  // ----- which page is in the window (swapped while a photo covers the screen) -----
+  SECS.forEach((s, i) => { const on = si < 0 ? i === 0 : (i === si ? t >= s.start - .05 || i === 0 : (i === si - 1 && t < s.start - .05));
+    s.frame.style.opacity = on ? 1 : 0; s.frame.style.zIndex = on ? 2 : 1; });
+  const shown = si < 0 ? SECS[0] : (t >= S.start - .05 ? S : SECS[si - 1] || S);
+  tab.textContent = shown.tab;
+
+  // ----- stage the page on screen -----
+  if (si >= 0 && shown === S) S.frame.contentWindow.stage({ photo: 1, build: prog(t, S.t[0] - .7, 1.6), accent: ease(prog(t, S.t[2] + .05, .45)) });
+  else if (si < 0) SECS[0].frame.contentWindow.stage({ photo: 1, build: 0, accent: 0 });
+  else shown.frame.contentWindow.stage({ photo: 1, build: 1, accent: 1 });
+
+  // ----- swatches -----
+  slots.forEach((sl, i) => {
+    if (si < 0) setSlot(sl, SECS[0].sw[i], 0, 0);
+    else if (t < S.start - .05 && SECS[si - 1]) setSlot(sl, SECS[si - 1].sw[i], 1, 1);
+    else { const k = prog(t, S.t[i], .45); setSlot(sl, S.sw[i], k, prog(t, S.t[i] + .05, .45)); }
+    sl.d.style.transform = `scale(${1 + .04 * Math.sin(Math.PI * prog(t, si < 0 ? 99 : S.t[i], .35))})`;
+  });
+
+  // ----- eyedropper: glides between close colour words -----
+  let lv = 0, lx = 0, ly = 0, lc = 'rgba(255,255,255,.25)';
+  if (si >= 0 && t > S.fly1) {
+    const pos = i => { const [sel, u, v] = S.pick[i]; const pt = S.frame.contentWindow.pointOn(sel, u, v);
+      return pt ? [60 + clamp(pt.x, 30, 1410) * .666667, 800 + clamp(pt.y, 30, 870) * .666667] : null; };
+    const vis = S.t.map(ti => prog(t, ti - .3, .2) * (1 - prog(t, ti + .45, .2)));
+    let c = -1; S.t.forEach((ti, i) => { if (t >= ti - .3) c = i; });
+    if (c >= 0) {
+      const prevOn = c > 0 && t < S.t[c - 1] + .65;
+      lv = prevOn ? Math.max(vis[c], vis[c - 1], 1 - prog(t, S.t[c - 1] + .45, .2)) : vis[c];
+      let p = pos(c);
+      if (prevOn) { const q = pos(c - 1), m = ease(prog(t, S.t[c] - .3, .28)); if (p && q) p = [q[0] + (p[0] - q[0]) * m, q[1] + (p[1] - q[1]) * m]; }
+      if (p) [lx, ly] = p;
+      if (t >= S.t[c] - .04) lc = S.sw[c][1]; else if (prevOn) lc = S.sw[c - 1][1];
+    }
+  }
+  loupe.style.opacity = lv; loupe.style.left = lx + 'px'; loupe.style.top = ly + 'px'; loupe.style.background = lc;
+  loupe.style.transform = `scale(${.7 + .3 * ease(lv)})`;
+  drop.style.opacity = lv; drop.style.left = lx + 'px'; drop.style.top = ly + 'px';
+
+  // ----- CTA -----
+  const kc = prog(t, CTA - .1, .5);
+  ctaEl.style.opacity = kc > 0 ? clamp(kc * 2) : 0; ctaEl.style.transform = `translateY(${110 * (1 - back(kc))}px)`;
+  $('view').style.filter = `brightness(${1 - .3 * ease(kc)})`;
+
+  // ----- captions: spoken words full, the rest faint; white over photos -----
+  const ch = t < S0 - .3 ? null : chunks.find(c => t >= c.s && t < c.e); // the hook title already says the hook line
+  capEl.innerHTML = '';
+  capEl.style.color = light ? '#fff' : '#161514';
+  capEl.style.textShadow = light ? '0 2px 24px rgba(0,0,0,.45)' : 'none';
+  if (ch) ch.forEach(w => { const sp = el('span', '', w.w.replace(/[.,]$/, '')); sp.style.opacity = t >= w.s - .04 ? 1 : .3; capEl.append(sp); });
+};
+
+await document.fonts.ready;
+await window.seek(0);
+document.body.dataset.ready = '1';
+})().catch(e => { document.body.dataset.error = String(e && e.stack || e); console.error(e); });
+</script>
+</body>
+</html>

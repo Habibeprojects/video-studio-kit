@@ -1,0 +1,30 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>anime.js seek demo</title>
+<style>
+  html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#f6f1e6;font-family:Georgia,serif;color:#1f2a24}
+  .card{position:absolute;left:120px;width:840px;height:150px;border-radius:18px;background:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.4);display:flex;align-items:center;padding:0 40px;font-size:44px;opacity:0}
+  #big{position:absolute;left:120px;top:690px;font-size:220px;line-height:1;color:#1f5c55}
+  svg{position:absolute;left:0;top:0}
+</style></head>
+<body>
+<div class="card" id="c1" style="top:120px">1. Script approved</div>
+<div class="card" id="c2" style="top:300px">2. Keyframes drawn</div>
+<div class="card" id="c3" style="top:480px">3. Clips rendered</div>
+<div id="big">0%</div>
+<svg width="1080" height="1080"><path id="line" d="M120 960 C 400 900, 700 1040, 960 940" fill="none" stroke="#9a3b22" stroke-width="8" stroke-linecap="round"/></svg>
+<script src="../node_modules/animejs/dist/bundles/anime.umd.min.js"></script>
+<script>
+// anime.js v4: one paused timeline, scrubbed with tl.seek(ms). Exact at any time, forwards or backwards.
+const { createTimeline, svg } = anime;
+const counter = { v: 0 };
+const tl = createTimeline({ autoplay: false, defaults: { ease: 'outCubic' } })
+  .add('#c1', { opacity: [0, 1], x: [-80, 0], duration: 600 }, 200)
+  .add('#c2', { opacity: [0, 1], x: [-80, 0], duration: 600 }, 700)
+  .add('#c3', { opacity: [0, 1], x: [-80, 0], duration: 600 }, 1200)
+  .add(counter, { v: 71, duration: 1400, modifier: Math.round, onUpdate: () => { document.getElementById('big').textContent = counter.v + '%'; } }, 1600)
+  .add(svg.createDrawable('#line'), { draw: ['0 0', '0 1'], duration: 1500, ease: 'inOutSine' }, 1700);
+window.__D = 4;
+window.seek = async (t) => { tl.seek(t * 1000); };
+seek(0);
+</script>
+</body></html>

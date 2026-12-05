@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wireframe reel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  /* Full Panel reel template, built to the measured reference layout (reference-flint-mind/AUDIT.md):
+     near-black frame; one small pinned title line at y ~330; 16:9 picture box y 654-1263 where moving clips are
+     composited UNDER this page by render.sh; phrase captions right under the box. This page draws only text and the
+     code shots (book, grid, ratio, checklist). Everything comes from script.js (script.json) and words.js. */
+  :root { --ink:#080809; --paper:#f4f4f4; }
+  html, body { margin:0; background:#000; }
+  #stage { position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--ink); color:var(--paper);
+           font-family:"Inter", "Helvetica Neue", Arial, sans-serif; }
+  #title { position:absolute; top:280px; left:60px; right:60px; text-align:center; font-weight:500; font-size:46px; line-height:59px; letter-spacing:-.2px; white-space:pre-line; }
+  #box { position:absolute; top:654px; left:0; width:1080px; height:609px; overflow:hidden; background:#000; }
+  .pic { position:absolute; inset:0; opacity:0; display:grid; place-items:center; }
+  .g { display:grid; grid-gap:14px; }
+  .c { width:74px; height:74px; border:3px solid #3a3a3a; box-sizing:border-box; border-radius:4px; background:#141414; }
+  .c.full { background:#5a5a5a; border-color:#5a5a5a; }
+  .c.on { background:#ffffff; border-color:#ffffff; box-shadow:0 0 30px 8px rgba(255,255,255,.5); }
+  .ratio .c { width:84px; height:84px; border-radius:50%; }
+  .book { background:radial-gradient(circle at 50% 50%, #262626 0, #000 70%); }
+  .book img { width:auto; height:540px; box-shadow:0 30px 60px rgba(0,0,0,.8); }
+  .check { display:flex; gap:60px; }
+  .check .b { width:150px; height:150px; border:5px solid #4a4a4a; border-radius:14px; position:relative; box-sizing:border-box; }
+  .check .b.on { border-color:#fff; box-shadow:0 0 28px 6px rgba(255,255,255,.35); }
+  .check .b svg { position:absolute; inset:18px; }
+  .check .b path { fill:none; stroke:#fff; stroke-width:12; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:160; stroke-dashoffset:160; }
+  #cap { position:absolute; top:1290px; left:110px; right:110px; text-align:center; font-weight:500; font-size:44px; line-height:1.22; }
+</style>
+<script src="voiceover/words.js"></script>
+<script src="script.js"></script>
+</head>
+<body>
+<div id="stage"><div id="title"></div><div id="box"></div><div id="cap"></div></div>
+<script>
+const T = window.TIMING, SC = window.SCRIPT;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ramp = (t, t0, d) => clamp((t - t0) / d);
+const p2out = (x) => 1 - (1 - x) * (1 - x);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+$("#title").textContent = SC.title;
+const cutAt = (i) => i === 0 ? 0 : T.lines[i].s - 0.15;           // hard cut just before each line's first word
+const box = $("#box"), shots = [];
+SC.lines.forEach((ln, i) => {
+  const kind = ln.visual, o = ln.code || {};
+  if (!["book", "grid", "ratio", "checklist"].includes(kind)) return;   // every other visual is a moving clip under the page
+  const el = document.createElement("div"); el.className = "pic " + kind; box.appendChild(el);
+  if (kind === "book") el.innerHTML = '<img src="art/cover.png" alt="The Full Panel">';
+  if (kind === "grid" || kind === "ratio") {
+    const n = kind === "grid" ? 35 : (o.of || 10), cols = kind === "grid" ? 7 : Math.min(n, 5);
+    const g = document.createElement("div"); g.className = "g"; g.style.gridTemplateColumns = `repeat(${cols}, ${kind === "grid" ? 74 : 84}px)`;
+    for (let k = 0; k < n; k++) { const c = document.createElement("div"); c.className = "c"; g.appendChild(c); }
+    el.appendChild(g);
+  }
+  if (kind === "checklist") {
+    el.innerHTML = '<div class="check">' + Array.from({ length: o.items || 3 }, () =>
+      '<div class="b"><svg viewBox="0 0 100 100"><path d="M18 52 L42 76 L84 26"/></svg></div>').join("") + "</div>";
+  }
+  shots.push({ el, kind, o, i, t0: cutAt(i), t1: i + 1 < T.lines.length ? cutAt(i + 1) : T.total });
+});
+
+// captions: phrases of up to 8 words, hard switch, clear in pauses longer than 0.6 s
+const caps = []; let cur = [];
+const flush = () => { if (!cur.length) return; const n = Math.ceil(cur.length / 8), size = Math.ceil(cur.length / n);
+  for (let k = 0; k < cur.length; k += size) caps.push(cur.slice(k, k + size)); cur = []; };
+T.words.forEach((w, i) => { cur.push(i); if (/[.?!,]$/.test(w.w)) flush(); });
+flush();
+const capWin = caps.map((c, i) => { const end = T.words[c[c.length - 1]].e, next = i + 1 < caps.length ? T.words[caps[i + 1][0]].s - .05 : end + .5;
+  return [T.words[c[0]].s - .05, next - end > .6 ? end + .25 : next]; });
+
+function seek(t) {
+  for (const s of shots) {
+    const on = t >= s.t0 && t < s.t1; s.el.style.opacity = on ? 1 : 0;
+    if (!on) continue;
+    const k = clamp((t - s.t0) / Math.max(1, s.t1 - s.t0));
+    if (s.kind === "book") {
+      const bk = p2out(ramp(t, s.t0, .9));
+      $("img", s.el).style.transform = `perspective(1600px) translateY(${(1 - bk) * 70}px) rotateY(${-22 + 34 * k}deg) rotateX(${6 - 4 * k}deg) scale(${1 + .1 * k})`;
+    }
+    if (s.kind === "grid") {        // a full schedule; the open slot lights last
+      const gp = clamp((t - s.t0 - .2) / 1.6), open = s.o.open ?? 32;
+      $$(".c", s.el).forEach((c, i) => { c.className = "c" + (i === open ? (gp >= 1 ? " on" : "") : (i / 35 < gp ? " full" : "")); });
+      $(".g", s.el).style.transform = `perspective(1400px) rotateX(${24 - 14 * k}deg) rotateZ(${-4 + 8 * k}deg) scale(${1.02 + .14 * k})`;
+    }
+    if (s.kind === "ratio") {       // N of M light up one by one, the rest stay dark
+      const lit = s.o.lit || 3, gp = clamp((t - s.t0 - .4) / 2.0);
+      $$(".c", s.el).forEach((c, i) => { c.className = "c" + (i < lit && i / lit < gp ? " on" : ""); });
+      $(".g", s.el).style.transform = `perspective(1400px) rotateX(${18 - 10 * k}deg) scale(${1.04 + .12 * k})`;
+    }
+    if (s.kind === "checklist") {   // each box ticks in turn, spread over the line
+      const items = $$(".b", s.el), L = T.lines[s.i], span = Math.max(1.2, L.e - L.s);
+      items.forEach((b, j) => { const p = p2out(ramp(t, L.s + span * j / items.length, .5));
+        b.classList.toggle("on", p > .1); $("path", b).style.strokeDashoffset = 160 * (1 - p); });
+      $(".check", s.el).style.transform = `perspective(1400px) rotateY(${-10 + 20 * k}deg) scale(${1 + .1 * k})`;
+    }
+  }
+  const ci = capWin.findIndex(([a, b]) => t >= a && t < b);
+  $("#cap").textContent = ci < 0 ? "" : caps[ci].map((k) => T.words[k].w).join(" ");
+}
+const imgs = [...document.images].map((im) => im.complete ? Promise.resolve() : new Promise((r) => { im.onload = r; im.onerror = r; }));
+window.__MOTION__ = { duration: T.total, width: 1080, height: 1920, ready: Promise.all([...imgs, document.fonts.ready]), seek: (t) => { seek(t); }, cues: [] };
+seek(new URLSearchParams(location.search).has("t") ? +new URLSearchParams(location.search).get("t") : 0.5);
+</script>
+</body>
+</html>

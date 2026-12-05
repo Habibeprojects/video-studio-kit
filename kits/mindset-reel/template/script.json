@@ -1,0 +1,19 @@
+{
+ "title": "Keep the promises you make to yourself",
+ "note": "Example (2 Dec 2026, mindset-reels/promises). Replace every line. Lines: id, text (spoken), red (the one caption word in red, UPPERCASE, must appear in text), shot (one clear action, 3-8 s, no text in picture).",
+ "voice": {"provider": "elevenlabs", "voice_id": "YOR8UncfiEWCc1mj1Lba", "name": "Habib Mindset Narrator", "model": "eleven_v4", "free_fallback": "kokoro am_onyx 0.93"},
+ "character": {
+  "name": "Ollie",
+  "flow_project": "Mindset reel - promises",
+  "short": "a small cartoon character with a tall egg-shaped head, small white dot eyes, zigzag fringe and a hoodie with a star on the chest"
+ },
+ "style": "2D animation, glowing white outline line art on a pure black background, black and white only, chalk-neon glow, minimal",
+ "lines": [
+  {"id": "l1", "red": "PROMISES", "text": "Keep the promises you make to yourself.",
+   "shot": "Ollie sits alone at a small desk at night under one hanging lamp; 0-2 s he writes a short note on a slip of paper, 2-3 s he pins it to the wall in front of him. Static medium shot.", "sound": "quiet room tone, pencil scratch"},
+  {"id": "l2", "red": "NOTHING", "text": "Every one you break teaches your mind that your word means nothing.",
+   "shot": "Close-up of Ollie. 0-2 s he looks at a paper note in his hand and his eyebrows drop; 2-5 s he slowly crumples the note in one hand and lowers his head. Slow push-in.", "sound": "paper crumpling, a quiet sigh"},
+  {"id": "l3", "red": "QUIT", "text": "Skip the workout, and you learn to quit.",
+   "shot": "Ollie sits on a bench next to a pair of running shoes on the floor; 0-1.5 s he looks down at the shoes, 1.5-3 s he turns his body away from them and slumps. Static wide shot."}
+ ]
+}

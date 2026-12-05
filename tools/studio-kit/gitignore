@@ -1,0 +1,24 @@
+# installed by install.sh, never committed
+tools/bin/
+tools/venv/
+tools/node/
+tools/models/
+tools/rhubarb/
+tools/rhubarb-mac/
+tools/.cache/
+tools/motion-libs/node_modules/
+tools/motion-libs/out/
+# your own video projects live next to the kits; keep them out of the kit repo
+/*/
+!/course/
+!/kits/
+!/mascot/
+!/skills/
+!/tools/
+.DS_Store
+.env
+.env.*
+*.mp4
+*.mov
+*.wav
+__pycache__/
