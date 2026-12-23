@@ -74,6 +74,11 @@ Paid voices (ElevenLabs needs your own account), Google Flow credits, the licens
 (set `PALETTE_MUSIC=<your mp3>`), and the original client projects the skills mention as worked examples.
 Manim is optional: `brew install cairo pango pkg-config && uv pip install --python tools/venv/bin/python manim`.
 
+## Licence
+
+MIT, see `LICENSE`. Two things are not covered: the six sound effects in `skills/explainer-video/assets/sfx/`
+(non-commercial use only) and the Plus Jakarta Sans font (SIL Open Font License). Details in `THIRD_PARTY_NOTICES.md`.
+
 ## Folder map
 
 ```
